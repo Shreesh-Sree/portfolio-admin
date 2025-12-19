@@ -1,7 +1,6 @@
 
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { SocialLinks } from "@/components/home/LandingPageContent";
-import SettingsForm from "./SettingsForm";
+import SettingsForm, { SocialLinks } from "./SettingsForm";
 
 export default async function SettingsPage() {
     const supabase = await createServerSupabaseClient();

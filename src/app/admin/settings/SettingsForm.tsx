@@ -3,7 +3,13 @@
 import { useState, useTransition } from "react";
 import { updateSocialLinks, ActionResult } from "./actions";
 import { FiSave, FiGithub, FiLinkedin, FiMail, FiInstagram, FiCheck, FiX, FiLoader } from "react-icons/fi";
-import { SocialLinks } from "@/components/home/LandingPageContent";
+// Removed broken import
+export interface SocialLinks {
+    email: string;
+    github: string;
+    linkedin: string;
+    instagram: string;
+}
 
 interface SettingsFormProps {
     initialData: SocialLinks;
@@ -33,8 +39,8 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
             {toast && (
                 <div
                     className={`fixed top-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg transition-all duration-300 ${toast.type === "success"
-                            ? "bg-green-500/20 border border-green-500/40 text-green-300"
-                            : "bg-red-500/20 border border-red-500/40 text-red-300"
+                        ? "bg-green-500/20 border border-green-500/40 text-green-300"
+                        : "bg-red-500/20 border border-red-500/40 text-red-300"
                         }`}
                 >
                     {toast.type === "success" ? (
