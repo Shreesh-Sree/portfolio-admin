@@ -7,6 +7,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ReducedMotionProvider } from "@/lib/motion/ReducedMotionContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import { LoaderProvider } from "@/context/LoaderContext";
+import { CustomCursor } from "@/components/motion/Cursor";
 
 // Space Grotesk - Primary font for body and headings
 const spaceGrotesk = Space_Grotesk({
@@ -75,6 +76,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ReducedMotionProvider>
             <LoaderProvider>
+              <CustomCursor />
               <Suspense fallback={null}>
                 <main id="main-content">
                   {children}
