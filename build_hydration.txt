@@ -1,0 +1,114 @@
+﻿
+> portfolio@0.1.0 build
+> next build
+
+node.exe :  ⚠ 
+Warning: Next.js 
+inferred your 
+workspace root, but 
+it may not be 
+correct.
+At line:1 char:1
++ & "C:\Program Files
+\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: ( ⚠ Warn   
+ ing: Nex...not b    
+e correct.:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+ We detected 
+multiple lockfiles 
+and selected the 
+directory of C:\Users
+\Shreesh\Documents\Po
+rtfolio-Shreesh\packa
+ge-lock.json as the 
+root directory.
+ To silence this 
+warning, set 
+`turbopack.root` in 
+your Next.js config, 
+or consider removing 
+one of the lockfiles 
+if it's not needed.
+   See https://nextjs
+.org/docs/app/api-ref
+erence/config/next-co
+nfig-js/turbopack#roo
+t-directory for more 
+information.
+ Detected additional 
+lockfiles: 
+   * C:\Users\Shreesh
+\Documents\Portfolio-
+Shreesh\portfolio\pac
+kage-lock.json
+
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Environments: .env.local
+   - Experiments (use with caution):
+     ✓ optimizeCss
+     · optimizePackageImports
+
+ ⚠ The "middleware" 
+file convention is 
+deprecated. Please 
+use "proxy" instead. 
+Learn more: https://n
+extjs.org/docs/messag
+es/middleware-to-prox
+y
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 8.8s
+   Running TypeScript ...
+   Collecting page data using 7 workers ...
+   Generating static pages using 7 workers (0/16) ...
+   Generating static pages using 7 workers (4/16) 
+   Generating static pages using 7 workers (8/16) 
+   Generating static pages using 7 workers (12/16) 
+ ✓ Generating static pages using 7 workers (16/16) in 1804.6ms
+   Finalizing page optimization ...
+
+Route (app)                                   Revalidate  Expire
+┌ ○ /                                                 1m      1y
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /admin
+├ ○ /admin/login
+├ ƒ /admin/posts
+├ ƒ /admin/posts/[id]
+├ ○ /admin/posts/new
+├ ƒ /admin/projects
+├ ƒ /admin/projects/[id]
+├ ○ /admin/projects/new
+├ ƒ /admin/settings
+├ ƒ /api/callback
+├ ƒ /api/revalidate
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+├ ○ /thoughts                                         1m      1y
+├ ● /thoughts/[slug]                                  1m      1y
+│ └ /thoughts/nextjs-app-router-mental-model          1m      1y
+├ ○ /work                                             1m      1y
+└ ● /work/[slug]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
