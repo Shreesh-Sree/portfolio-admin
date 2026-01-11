@@ -1,20 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
-import { MagneticElement } from "@/components/motion/MagneticElement";
-import { FiLock, FiEye, FiEyeOff } from "react-icons/fi";
+import { FiLock, FiArrowRight, FiActivity } from "react-icons/fi";
+
+const TypewriterText = ({ text, delay = 0, className = "" }: { text: string, delay?: number, className?: string }) => {
+    const chars = text.split("");
+    return (
+        <span className={className}>
+            {chars.map((char, i) => (
+                <motion.span
+                    key={i}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: delay + i * 0.05 }}
+                >
+                    {char}
+                </motion.span>
+            ))}
+        </span>
+    );
+};
 
 export default function AdminLoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
     const supabase = createClient();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -28,83 +49,89 @@ export default function AdminLoginPage() {
             });
 
             if (error) throw error;
-
-            // Set session timestamp for auto-logout feature
             sessionStorage.setItem("adminLoginTime", Date.now().toString());
-
             router.push("/admin");
             router.refresh();
         } catch (err: any) {
-            setError(err.message || "Failed to login");
+            setError(err.message || "Access Denied");
         } finally {
             setLoading(false);
         }
     };
 
-    const inputClasses = `
-    w-full bg-white/5 border border-white/10 rounded-lg
-    py-3 px-4 text-bone placeholder-smoke
-    focus:border-accent focus:outline-none focus:bg-white/10
-    transition-all duration-300
-    text-base
-  `;
+    if (!mounted) return null;
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
-            <div className="w-full max-w-md relative">
-                <div className="absolute inset-0 bg-accent/5 blur-3xl rounded-full transform -translate-y-10" />
+        <div className="min-h-screen bg-[#050505] text-white flex flex-col items-center justify-center relative overflow-hidden font-mono selection:bg-accent selection:text-white">
+            
+            {/* Technical Grid Background */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_800px_at_50%_40%,rgba(0,0,0,0),#050505)] pointer-events-none" />
 
+            {/* Scanning Line Animation */}
+            <motion.div
+                initial={{ top: "-10%" }}
+                animate={{ top: "110%" }}
+                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                className="absolute left-0 right-0 h-[2px] bg-accent/20 z-0 pointer-events-none shadow-[0_0_20px_rgba(193,95,60,0.2)]"
+            />
+
+            <div className="w-full max-w-md relative z-10 px-6">
+                
+                {/* Header Section */}
+                <div className="mb-12 text-center">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="inline-flex items-center gap-2 text-accent/50 text-xs tracking-[0.3em] uppercase mb-4"
+                    >
+                        <FiActivity className="w-3 h-3" />
+                        <span>Generic System Interface</span>
+                    </motion.div>
+                    
+                    <h1 className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-2">
+                        <span className="font-doto text-accent">ROOT</span>_ACCESS
+                    </h1>
+                     <div className="h-px w-24 bg-gradient-to-r from-transparent via-accent/50 to-transparent mx-auto" />
+                </div>
+
+                {/* Login Form */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className="glass-card relative z-10 p-8 md:p-10"
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="relative"
                 >
-                    <div className="text-center mb-8">
-                        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/20 flex items-center justify-center">
-                            <FiLock className="w-8 h-8 text-accent" />
-                        </div>
-                        <h1 className="text-3xl font-display text-bone mb-2">Admin Access</h1>
-                        <p className="text-stone">Enter Supabase credentials</p>
-                    </div>
+                    {/* Decorative bracket borders */}
+                    <div className="absolute -top-4 -left-4 w-8 h-8 border-t border-l border-white/20" />
+                    <div className="absolute -top-4 -right-4 w-8 h-8 border-t border-r border-white/20" />
+                    <div className="absolute -bottom-4 -left-4 w-8 h-8 border-b border-l border-white/20" />
+                    <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b border-r border-white/20" />
 
-                    <form onSubmit={handleLogin} className="space-y-6">
-                        <div>
-                            <label className="text-xs font-mono text-stone uppercase tracking-wider mb-2 block">
-                                Email
-                            </label>
+                    <form onSubmit={handleLogin} className="space-y-6 bg-white/5 backdrop-blur-md p-8 border border-white/10">
+                        <div className="space-y-1">
+                            <label className="text-[10px] uppercase tracking-widest text-stone">Identity</label>
                             <input
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
-                                className={inputClasses}
-                                disabled={loading}
-                                autoFocus
+                                className="w-full bg-black/50 border-b border-white/20 px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-accent transition-colors font-mono text-sm"
+                                placeholder="USR_ID"
                             />
                         </div>
 
-                        <div className="relative">
-                            <label className="text-xs font-mono text-stone uppercase tracking-wider mb-2 block">
-                                Password
-                            </label>
-                            <div className="relative">
-                                <input
-                                    type={showPassword ? "text" : "password"}
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    required
-                                    className={inputClasses}
-                                    disabled={loading}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-fog hover:text-accent transition-colors"
-                                >
-                                    {showPassword ? <FiEyeOff className="w-5 h-5" /> : <FiEye className="w-5 h-5" />}
-                                </button>
-                            </div>
+                         <div className="space-y-1">
+                            <label className="text-[10px] uppercase tracking-widest text-stone">Credentials</label>
+                            <input
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                className="w-full bg-black/50 border-b border-white/20 px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-accent transition-colors font-mono text-sm"
+                                placeholder="PASS_KEY"
+                            />
                         </div>
 
                         <AnimatePresence>
@@ -113,51 +140,34 @@ export default function AdminLoginPage() {
                                     initial={{ opacity: 0, height: 0 }}
                                     animate={{ opacity: 1, height: "auto" }}
                                     exit={{ opacity: 0, height: 0 }}
-                                    className="text-red-400 text-sm overflow-hidden text-center"
+                                    className="text-red-500 text-xs font-mono text-center bg-red-500/10 py-2 border border-red-500/20"
                                 >
-                                    {error}
+                                    ⚠ {error}
                                 </motion.div>
                             )}
                         </AnimatePresence>
 
-                        <div className="pt-2">
-                            <MagneticElement strength={0.2}>
-                                <button
-                                    type="submit"
-                                    disabled={loading}
-                                    className={`
-                    w-full py-4 rounded-lg
-                    bg-accent/20 border border-accent/30
-                    text-bone font-medium
-                    hover:bg-accent/30 hover:border-accent/50
-                    transition-all duration-300
-                    disabled:opacity-50 disabled:cursor-not-allowed
-                  `}
-                                >
-                                    {loading ? (
-                                        <span className="flex items-center justify-center gap-2">
-                                            <span className="w-4 h-4 border-2 border-accent/50 border-t-accent rounded-full animate-spin" />
-                                            Authenticating...
-                                        </span>
-                                    ) : (
-                                        "Sign In"
-                                    )}
-                                </button>
-                            </MagneticElement>
-                        </div>
-                    </form>
-
-                    <div className="text-center mt-6">
-                        <a
-                            href="/"
-                            className="text-smoke text-sm hover:text-accent transition-colors"
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full group relative overflow-hidden bg-white text-black py-4 font-bold uppercase tracking-[0.2em] text-xs hover:bg-accent hover:text-white transition-all duration-300"
                         >
-                            ← Back to site
-                        </a>
-                    </div>
+                            <span className="relative z-10 flex items-center justify-center gap-2">
+                                {loading ? "Authenticating..." : "Initialize Session"}
+                                {!loading && <FiArrowRight className="group-hover:translate-x-1 transition-transform" />}
+                            </span>
+                            {/* Hover slide effect */}
+                            <div className="absolute top-0 left-0 w-full h-full bg-accent transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out z-0" />
+                        </button>
+                    </form>
                 </motion.div>
+
+                <div className="mt-8 text-center">
+                     <p className="text-[10px] text-white/30 tracking-[0.2em]">
+                        SECURE CONNECTION ESTABLISHED
+                    </p>
+                </div>
             </div>
         </div>
     );
 }
-

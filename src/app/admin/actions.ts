@@ -6,6 +6,20 @@ import { redirect } from "next/navigation";
 import { serialize } from "next-mdx-remote/serialize";
 import rehypeHighlight from "rehype-highlight";
 
+async function requireAdmin() {
+    const supabase = await createServerSupabaseClient();
+    const { data: { user }, error } = await supabase.auth.getUser();
+    
+    if (error || !user) {
+        throw new Error("Unauthorized: You must be logged in to perform this action.");
+    }
+    
+    // Optional: Check specific email if needed
+    // if (user.email !== process.env.ADMIN_EMAIL) throw new Error("Forbidden");
+    
+    return supabase;
+}
+
 export async function verifyMDX(content: string) {
     try {
         const mdxSource = await serialize(content, {
@@ -22,7 +36,7 @@ export async function verifyMDX(content: string) {
 // --- Projects ---
 
 export async function createProject(formData: FormData) {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await requireAdmin();
 
     const data = {
         title: formData.get("title") as string,
@@ -56,7 +70,7 @@ export async function createProject(formData: FormData) {
 }
 
 export async function updateProject(id: string, formData: FormData) {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await requireAdmin();
 
     const data = {
         title: formData.get("title") as string,
@@ -92,7 +106,7 @@ export async function updateProject(id: string, formData: FormData) {
 }
 
 export async function deleteProject(id: string) {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await requireAdmin();
     const { error } = await supabase.from("projects").delete().eq("id", id);
 
     if (error) {
@@ -111,7 +125,7 @@ export async function deleteProject(id: string) {
 // --- Posts ---
 
 export async function createPost(formData: FormData) {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await requireAdmin();
 
     // Create simplified date string YYYY-MM-DD or use specific date
     const now = new Date().toISOString();
@@ -144,7 +158,7 @@ export async function createPost(formData: FormData) {
 }
 
 export async function updatePost(id: string, formData: FormData) {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await requireAdmin();
 
     const isPublished = formData.get("is_published") === "on";
 
@@ -191,7 +205,7 @@ export async function updatePost(id: string, formData: FormData) {
 }
 
 export async function deletePost(id: string) {
-    const supabase = await createServerSupabaseClient();
+    const supabase = await requireAdmin();
     const { error } = await supabase.from("posts").delete().eq("id", id);
 
     if (error) {

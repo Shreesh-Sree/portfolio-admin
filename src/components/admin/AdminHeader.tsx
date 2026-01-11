@@ -1,28 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { adminLogout } from "./AdminAuthGuard";
-import { MagneticElement } from "@/components/motion/MagneticElement";
+import { FiExternalLink } from "react-icons/fi";
 
-import { FiArrowLeft } from "react-icons/fi";
-
-// Session timeout in milliseconds (1 hour)
 const SESSION_TIMEOUT = 60 * 60 * 1000;
 
 export function AdminHeader() {
-    const router = useRouter();
     const pathname = usePathname();
+    const [time, setTime] = useState("");
 
-    // Check authentication on mount and periodically
     useEffect(() => {
-        // Skip on login page
         if (pathname === "/admin/login") return;
 
         const checkAuth = () => {
             const loginTime = sessionStorage.getItem("adminLoginTime");
-
             if (loginTime) {
                 const elapsed = Date.now() - parseInt(loginTime);
                 if (elapsed > SESSION_TIMEOUT) {
@@ -31,44 +25,45 @@ export function AdminHeader() {
             }
         };
 
-        // Check on mount
         checkAuth();
-
-        // Check every minute
         const interval = setInterval(checkAuth, 60 * 1000);
-
         return () => clearInterval(interval);
     }, [pathname]);
 
-    return (
-        <header className="fixed top-0 left-0 right-0 z-40 px-6 py-6 transition-all duration-300 pointer-events-none">
-            <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
-                {/* Left: Back Button */}
-                <MagneticElement strength={0.2}>
-                    <Link
-                        href="https://shreesh-sree.dev"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center gap-2 px-5 py-2.5 rounded-full 
-                                 border border-white/10 bg-white/5 backdrop-blur-md
-                                 text-sm font-mono text-fog hover:text-bone hover:border-white/20 hover:bg-white/10 
-                                 transition-all duration-300"
-                    >
-                        <span className="group-hover:-translate-x-0.5 transition-transform duration-300">
-                            <FiArrowLeft />
-                        </span>
-                        <span>Open Site</span>
-                    </Link>
-                </MagneticElement>
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setTime(new Date().toLocaleTimeString("en-US", { hour12: false, hour: '2-digit', minute: '2-digit' }));
+        }, 1000);
+        return () => clearInterval(timer);
+    }, []);
 
-                {/* Right: Admin Badge */}
-                <div className="px-5 py-2.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md
-                              text-sm font-mono text-fog tracking-wide">
-                    admin
+    return (
+        <header className="fixed top-0 left-0 right-0 z-40 px-6 py-4 pointer-events-none">
+            <div className="max-w-[1400px] mx-auto flex items-start justify-between pointer-events-auto mix-blend-difference">
+                 {/* Left: Site Link */}
+                <Link
+                    href="https://shreesh-sree.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50 hover:text-accent transition-colors group"
+                >
+                    <span>shreesh-sree.dev</span>
+                    <FiExternalLink className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+
+                {/* Right: System Status */}
+                <div className="flex flex-col items-end gap-1">
+                    <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                        <span className="text-[10px] font-mono text-green-500 uppercase tracking-widest">
+                            SYS_ONLINE
+                        </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-white/30 tracking-widest">
+                        T-{time}
+                    </span>
                 </div>
             </div>
         </header>
     );
 }
-
-

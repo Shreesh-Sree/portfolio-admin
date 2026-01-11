@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { updateSocialLinks, ActionResult } from "./actions";
+import { updateSocialLinks } from "./actions";
 import { FiSave, FiGithub, FiLinkedin, FiMail, FiInstagram, FiCheck, FiX, FiLoader } from "react-icons/fi";
-// Removed broken import
+
 export interface SocialLinks {
     email: string;
     github: string;
@@ -28,109 +28,96 @@ export default function SettingsForm({ initialData }: SettingsFormProps) {
                 message: result.message
             });
 
-            // Auto-dismiss toast after 4 seconds
             setTimeout(() => setToast(null), 4000);
         });
     }
+
+    // Shared input class
+    const inputClass = "w-full bg-black/50 border border-white/10 p-3 pl-12 text-white font-mono text-sm focus:outline-none focus:border-accent/50 transition-colors placeholder-white/20";
+    const labelClass = "block text-[10px] text-accent uppercase tracking-widest font-mono mb-2";
+    const iconClass = "absolute left-4 top-[38px] text-white/40";
 
     return (
         <div className="relative">
             {/* Toast Notification */}
             {toast && (
                 <div
-                    className={`fixed top-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg transition-all duration-300 ${toast.type === "success"
-                        ? "bg-green-500/20 border border-green-500/40 text-green-300"
-                        : "bg-red-500/20 border border-red-500/40 text-red-300"
+                    className={`fixed top-6 right-6 z-50 flex items-center gap-3 px-6 py-4 border font-mono text-xs uppercase tracking-wider ${toast.type === "success"
+                        ? "bg-green-500/10 border-green-500/30 text-green-400"
+                        : "bg-red-500/10 border-red-500/30 text-red-400"
                         }`}
                 >
-                    {toast.type === "success" ? (
-                        <FiCheck className="text-lg" />
-                    ) : (
-                        <FiX className="text-lg" />
-                    )}
+                    {toast.type === "success" ? <FiCheck /> : <FiX />}
                     <span>{toast.message}</span>
-                    <button
-                        onClick={() => setToast(null)}
-                        className="ml-2 opacity-60 hover:opacity-100"
-                    >
-                        <FiX />
-                    </button>
                 </div>
             )}
 
             <form action={handleSubmit} className="space-y-6 max-w-xl">
-                <div className="space-y-4">
-                    <div>
-                        <label className="block text-xs font-mono text-stone uppercase mb-2">Email (mailto: link)</label>
-                        <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-smoke"><FiMail /></span>
-                            <input
-                                name="email"
-                                defaultValue={initialData.email}
-                                required
-                                className="w-full bg-white/5 border border-white/10 rounded-lg py-3 pl-12 pr-4 text-bone focus:border-accent focus:outline-none focus:bg-white/10 transition-all"
-                                placeholder="mailto:hello@example.com"
-                            />
-                        </div>
+                <div className="space-y-6">
+                    <div className="relative group">
+                        <label className={labelClass}>Email_Protocol (mailto)</label>
+                        <FiMail className={iconClass + " group-focus-within:text-accent transition-colors"} />
+                        <input
+                            name="email"
+                            defaultValue={initialData.email}
+                            required
+                            className={inputClass}
+                            placeholder="mailto:..."
+                        />
                     </div>
 
-                    <div>
-                        <label className="block text-xs font-mono text-stone uppercase mb-2">GitHub URL</label>
-                        <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-smoke"><FiGithub /></span>
-                            <input
-                                name="github"
-                                defaultValue={initialData.github}
-                                required
-                                className="w-full bg-white/5 border border-white/10 rounded-lg py-3 pl-12 pr-4 text-bone focus:border-accent focus:outline-none focus:bg-white/10 transition-all"
-                                placeholder="https://github.com/..."
-                            />
-                        </div>
+                    <div className="relative group">
+                        <label className={labelClass}>GitHub_Repository</label>
+                         <FiGithub className={iconClass + " group-focus-within:text-accent transition-colors"} />
+                        <input
+                            name="github"
+                            defaultValue={initialData.github}
+                            required
+                            className={inputClass}
+                            placeholder="https://github.com/..."
+                        />
                     </div>
 
-                    <div>
-                        <label className="block text-xs font-mono text-stone uppercase mb-2">LinkedIn URL</label>
-                        <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-smoke"><FiLinkedin /></span>
-                            <input
-                                name="linkedin"
-                                defaultValue={initialData.linkedin}
-                                required
-                                className="w-full bg-white/5 border border-white/10 rounded-lg py-3 pl-12 pr-4 text-bone focus:border-accent focus:outline-none focus:bg-white/10 transition-all"
-                                placeholder="https://linkedin.com/..."
-                            />
-                        </div>
+                    <div className="relative group">
+                        <label className={labelClass}>LinkedIn_Profile</label>
+                        <FiLinkedin className={iconClass + " group-focus-within:text-accent transition-colors"} />
+                        <input
+                            name="linkedin"
+                            defaultValue={initialData.linkedin}
+                            required
+                            className={inputClass}
+                            placeholder="https://linkedin.com/..."
+                        />
                     </div>
 
-                    <div>
-                        <label className="block text-xs font-mono text-stone uppercase mb-2">Instagram URL</label>
-                        <div className="relative">
-                            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-smoke"><FiInstagram /></span>
-                            <input
-                                name="instagram"
-                                defaultValue={initialData.instagram}
-                                required
-                                className="w-full bg-white/5 border border-white/10 rounded-lg py-3 pl-12 pr-4 text-bone focus:border-accent focus:outline-none focus:bg-white/10 transition-all"
-                                placeholder="https://instagram.com/..."
-                            />
-                        </div>
+                    <div className="relative group">
+                        <label className={labelClass}>Instagram_Feed</label>
+                        <FiInstagram className={iconClass + " group-focus-within:text-accent transition-colors"} />
+                        <input
+                            name="instagram"
+                            defaultValue={initialData.instagram}
+                            required
+                            className={inputClass}
+                            placeholder="https://instagram.com/..."
+                        />
                     </div>
                 </div>
 
-                <div className="pt-4">
+                <div className="pt-6 border-t border-white/10">
                     <button
                         type="submit"
                         disabled={isPending}
-                        className="glass-button glass-button-primary disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                        className="flex items-center gap-2 px-6 py-3 bg-white text-black hover:bg-accent hover:text-white transition-all duration-300 font-mono text-xs uppercase tracking-widest font-bold disabled:opacity-50"
                     >
-                        {isPending ? (
+                         {isPending ? (
                             <>
                                 <FiLoader className="animate-spin" />
-                                Saving...
+                                <span>Updating...</span>
                             </>
                         ) : (
                             <>
-                                <FiSave /> Save Changes
+                                <FiSave />
+                                <span>Save Configuration</span>
                             </>
                         )}
                     </button>

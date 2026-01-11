@@ -8,6 +8,7 @@ import { ReducedMotionProvider } from "@/lib/motion/ReducedMotionContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import { LoaderProvider } from "@/context/LoaderContext";
 import { CustomCursor } from "@/components/motion/Cursor";
+import { RollbarProvider } from "@/components/analytics/RollbarProvider";
 
 // Space Grotesk - Primary font for body and headings
 const spaceGrotesk = Space_Grotesk({
@@ -66,8 +67,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* DNS prefetch for faster API connections */}
-        <link rel="dns-prefetch" href="https://ljrflzijlqwlpqgzibqz.supabase.co" />
-        <link rel="preconnect" href="https://ljrflzijlqwlpqgzibqz.supabase.co" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="{process.env.NEXT_PUBLIC_SUPABASE_URL}" />
+        <link rel="preconnect" href="{process.env.NEXT_PUBLIC_SUPABASE_URL}" crossOrigin="anonymous" />
       </head>
       <body
         className={`${spaceGrotesk.variable} ${doto.variable} ${poppins.variable} antialiased`}
@@ -76,6 +77,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ReducedMotionProvider>
             <LoaderProvider>
+              <RollbarProvider />
               <CustomCursor />
               <Suspense fallback={null}>
                 <main id="main-content">

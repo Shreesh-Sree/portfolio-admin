@@ -9,10 +9,7 @@ export default async function AdminLayout({
 }: {
     children: React.ReactNode;
 }) {
-    // Check authentication
-    // For now, we'll allow access since Supabase isn't configured
-    // In production, uncomment the auth check below
-
+    // Check authentication (Uncomment in production)
     /*
     const supabase = await createServerSupabaseClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -23,29 +20,28 @@ export default async function AdminLayout({
     */
 
     return (
-        <div className="min-h-screen bg-ink relative overflow-hidden">
-            {/* Ambient Blooms / Super Orange Gradients */}
-            <div className="fixed top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-accent/15 rounded-full blur-[120px] pointer-events-none z-0 mix-blend-screen" />
-            <div className="fixed bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-accent/10 rounded-full blur-[100px] pointer-events-none z-0 mix-blend-screen" />
-            <div className="fixed top-[20%] left-[-10%] w-[400px] h-[400px] bg-accent/5 rounded-full blur-[80px] pointer-events-none z-0" />
+        <div className="min-h-screen bg-[#050505] text-white relative font-mono selection:bg-accent selection:text-white">
+             {/* Technical Grid Background */}
+             <div className="fixed inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0" />
+             <div className="fixed inset-0 bg-[radial-gradient(circle_800px_at_50%_40%,rgba(0,0,0,0),#050505)] pointer-events-none z-0" />
 
-            {/* Auth Guard - Protecc */}
+            {/* Auth Guard */}
             <AdminAuthGuard>
-                {/* Content wrapper with z-index to sit above blooms */}
-                <div className="relative z-10">
-                    {/* Admin header with logout */}
+                <div className="relative z-10 flex flex-col min-h-screen">
+                    
+                    {/* Top Header - maybe simplified or removable if sidebar is used, but keeping for now */}
                     <AdminHeader />
 
-                    {/* Admin content */}
-                    <main className="max-w-6xl mx-auto px-6 pt-32 pb-8 mb-20">
+                    <main className="flex-1 max-w-[1400px] w-full mx-auto px-6 py-12 pt-24 mb-24">
                         {children}
                     </main>
 
-                    {/* Bottom nav for admin */}
-                    <AdminNavBar />
+                    {/* Bottom Dock / Nav */}
+                    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+                        <AdminNavBar />
+                    </div>
                 </div>
             </AdminAuthGuard>
         </div>
     );
 }
-
