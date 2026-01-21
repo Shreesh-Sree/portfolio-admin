@@ -60,9 +60,10 @@ export async function middleware(request: NextRequest) {
 export const config = {
     matcher: [
         /*
-         * Only run proxy on admin routes
-         * Public routes skip proxy entirely for better TTFB
+         * Run middleware on admin routes and API routes
+         * This ensures session cookies are refreshed for authenticated API calls
          */
         "/admin/:path*",
+        "/api/:path*",
     ],
 };

@@ -4,13 +4,13 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
     const supabase = await createServerSupabaseClient();
-    
+
     // Check auth
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    
+
     // Fetch all requests, ordered by newest first
     const { data, error } = await supabase
         .from("callback_requests")
@@ -18,6 +18,7 @@ export async function GET() {
         .order("created_at", { ascending: false });
 
     if (error) {
+        console.error("Callback API Error:", error);
         return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
@@ -26,7 +27,7 @@ export async function GET() {
 
 export async function PATCH(request: Request) {
     const supabase = await createServerSupabaseClient();
-    
+
     // Check auth
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
@@ -42,7 +43,7 @@ export async function PATCH(request: Request) {
     // Try to use Service Role Key to bypass RLS, fallback to auth client
     let actionDb = supabase;
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    
+
     if (serviceRoleKey) {
         actionDb = createClient(
             process.env.NEXT_PUBLIC_SUPABASE_URL!,
