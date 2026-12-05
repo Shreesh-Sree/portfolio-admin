@@ -42,12 +42,12 @@ export function AdminHeader() {
             <div className="max-w-[1400px] mx-auto flex items-start justify-between pointer-events-auto mix-blend-difference">
                  {/* Left: Site Link */}
                 <Link
-                    href="https://shreesh-sree.dev"
+                    href="https://shreesh.algoqx.tech"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-white/50 hover:text-accent transition-colors group"
                 >
-                    <span>shreesh-sree.dev</span>
+                    <span>shreesh.algoqx.tech</span>
                     <FiExternalLink className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
 
